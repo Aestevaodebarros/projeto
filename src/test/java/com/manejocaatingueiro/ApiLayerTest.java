@@ -29,6 +29,14 @@ class ApiLayerTest {
     private UsuarioService usuarioService;
 
     @Test
+    void raizDaApiInformaNomeEVersaoDoServico() throws Exception {
+        mockMvc.perform(get("/api/v1/"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nome").value("Manejo Caatingueiro"))
+                .andExpect(jsonPath("$.versao").value("Java MVP"));
+    }
+
+    @Test
     void loginNaoDeveExporHashDaSenha() throws Exception {
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
