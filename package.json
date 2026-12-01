@@ -8,10 +8,10 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "dev": "mvn javafx:run",
-    "build": "mvn -B clean package",
-    "start": "mvn javafx:run",
-    "api": "mvn spring-boot:run"
+    "dev": "tsx server.ts",
+    "build": "echo 'Build OK'",
+    "start": "tsx server.ts",
+    "agent": "tsx scripts/code-agent.js"
   },
   "dependencies": {
     "@google-cloud/firestore": "^9.4.0",

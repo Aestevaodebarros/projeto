@@ -7,17 +7,11 @@ import com.manejocaatingueiro.model.Localidade;
 import com.manejocaatingueiro.model.Precipitacao;
 import com.manejocaatingueiro.model.Reservatorio;
 import com.manejocaatingueiro.model.MonitorComunitario;
-import com.manejocaatingueiro.model.ParametrosConsumo;
-import com.manejocaatingueiro.model.PerfilUsuario;
 import com.manejocaatingueiro.model.StatusSafra;
-import com.manejocaatingueiro.model.StatusSolicitacaoAgua;
 import com.manejocaatingueiro.model.Usuario;
-import com.manejocaatingueiro.service.AlertaService;
-import com.manejocaatingueiro.service.ClimaIngestionService;
 import com.manejocaatingueiro.service.ClimaService;
 import com.manejocaatingueiro.service.ComunidadService;
 import com.manejocaatingueiro.service.PlantioService;
-import com.manejocaatingueiro.service.ParametrosConsumoService;
 import com.manejocaatingueiro.service.ReservatorioService;
 import com.manejocaatingueiro.service.UsuarioService;
 import com.manejocaatingueiro.service.RegistroSafraService;
@@ -28,6 +22,8 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
@@ -64,10 +60,7 @@ public class ManejoCaatingueiroDesktop extends Application {
     private static ConfigurableApplicationContext springContext;
 
     private ClimaService climaService;
-    private ClimaIngestionService climaIngestionService;
     private PlantioService plantioService;
-    private ParametrosConsumoService parametrosConsumoService;
-    private AlertaService alertaService;
     private ReservatorioService reservatorioService;
     private ComunidadService comunidadService;
     private UsuarioService usuarioService;
@@ -82,7 +75,6 @@ public class ManejoCaatingueiroDesktop extends Application {
     private int localidadeId = 1;
     private Usuario usuarioAtual;
     private Stage stageAtual;
-    private boolean solicitacaoAguaAtiva;
 
     public static void main(String[] args) {
         springContext = new SpringApplicationBuilder(ManejoCaatingueiroApplication.class)
@@ -94,18 +86,13 @@ public class ManejoCaatingueiroDesktop extends Application {
     @Override
     public void start(Stage stage) {
         climaService = springContext.getBean(ClimaService.class);
-        climaIngestionService = springContext.getBean(ClimaIngestionService.class);
         plantioService = springContext.getBean(PlantioService.class);
-        parametrosConsumoService = springContext.getBean(ParametrosConsumoService.class);
-        alertaService = springContext.getBean(AlertaService.class);
         reservatorioService = springContext.getBean(ReservatorioService.class);
         comunidadService = springContext.getBean(ComunidadService.class);
         usuarioService = springContext.getBean(UsuarioService.class);
         registroSafraService = springContext.getBean(RegistroSafraService.class);
         solicitacaoAguaService = springContext.getBean(SolicitacaoAguaService.class);
         sincronizacaoService = springContext.getBean(SincronizacaoService.class);
-        solicitacaoAguaAtiva = springContext.getEnvironment()
-                .getProperty("solicitacao-agua.ativo", Boolean.class, false);
 
         root = new BorderPane();
         root.getStyleClass().add("app-root");
@@ -120,6 +107,7 @@ public class ManejoCaatingueiroDesktop extends Application {
         stage.setMinWidth(980);
         stage.setMinHeight(680);
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
         showLogin();
     }
@@ -140,6 +128,7 @@ public class ManejoCaatingueiroDesktop extends Application {
         form.setPadding(new Insets(36));
         form.getStyleClass().add("surface-card");
         form.setAlignment(Pos.CENTER_LEFT);
+        ImageView loginLogo = imageView("/images/logo.png", 150, 150);
         Label title = new Label("Acesse sua propriedade");
         title.getStyleClass().add("page-title");
         TextField email = new TextField();
@@ -162,8 +151,23 @@ public class ManejoCaatingueiroDesktop extends Application {
         Button register = new Button("Criar cadastro");
         register.getStyleClass().add("button-secondary");
         register.setOnAction(event -> showRegistration());
-        form.getChildren().addAll(title, email, password, enter, register, status);
-        root.setCenter(wrap(form));
+        form.getChildren().addAll(loginLogo, title, new Label("Água, chuva e plantio em diálogo com a realidade do Semiárido."), email, password, enter, register, status);
+        VBox story = new VBox(18);
+        story.setAlignment(Pos.CENTER);
+        story.setPadding(new Insets(28));
+        story.getStyleClass().add("login-story");
+        ImageView landscape = imageView("/images/arte-agua-acudes.png", 390, 300);
+        Label storyTitle = new Label("Cuidar da água é\npreparar a próxima safra.");
+        storyTitle.getStyleClass().add("story-title");
+        Label storyText = new Label("Acompanhe a chuva da sua localidade, registre seus reservatórios e consulte informações para apoiar suas decisões.");
+        storyText.getStyleClass().add("story-copy");
+        storyText.setWrapText(true);
+        story.getChildren().addAll(landscape, storyTitle, storyText);
+        HBox loginLayout = new HBox(28, story, form);
+        loginLayout.setAlignment(Pos.CENTER);
+        loginLayout.setPadding(new Insets(28));
+        HBox.setHgrow(story, Priority.ALWAYS);
+        root.setCenter(wrap(loginLayout));
     }
 
     private void showRegistration() {
@@ -268,24 +272,24 @@ public class ManejoCaatingueiroDesktop extends Application {
         sidebar.setPadding(new Insets(24, 16, 20, 16));
         sidebar.setPrefWidth(245);
 
-        Label brand = new Label("🌵  Manejo\n     Caatingueiro");
+        ImageView brandMark = imageView("/images/logo-mark.png", 54, 54);
+        Label brand = new Label("Manejo\nCaatingueiro");
         brand.getStyleClass().add("brand");
+        VBox brandBlock = new VBox(6, brandMark, brand);
         Label section = new Label("ÁREA DO PRODUTOR");
         section.getStyleClass().add("nav-section");
         sidebar.getChildren().addAll(
-                brand,
+                brandBlock,
                 new Separator(),
                 section,
                 navButton("Visão geral", this::showDashboard, true),
+                navButton("Meu perfil", this::showProfile, false),
                 navButton("Plantio e água", this::showPlanting, false),
                 navButton("Reservatórios", this::showReservoirs, false),
                 navButton("Comunidade", this::showCommunity, false),
                 navButton("Safras e cenários", this::showHarvests, false),
                 navButton("Solicitações", this::showRequests, false)
         );
-        if (usuarioAtual.getPerfil() == PerfilUsuario.ADMIN) {
-            sidebar.getChildren().add(navButton("Administração", this::showAdministration, false));
-        }
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         Label consultive = new Label("Informação consultiva.\nA decisão é sempre sua.");
@@ -431,7 +435,8 @@ public class ManejoCaatingueiroDesktop extends Application {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         Label status = new Label(String.valueOf(water.get("status")));
         status.getStyleClass().add("status-pill");
-        banner.getChildren().addAll(new Label("☀"), text, spacer, status);
+        ImageView illustration = imageView("/images/arte-chuva-terra.png", 118, 92);
+        banner.getChildren().addAll(illustration, text, spacer, status);
         return banner;
     }
 
@@ -464,6 +469,11 @@ public class ManejoCaatingueiroDesktop extends Application {
 
     private Node buildCropSummary(Map<String, Object> water) {
         VBox card = sectionCard("Viabilidade das culturas", "Indicação consultiva para a sua propriedade");
+        String waterStatus = String.valueOf(water.get("statusAutonomia"));
+        String artwork = waterStatus.toUpperCase().contains("SEGURO") ? "/images/roca-favoravel.png"
+                : waterStatus.toUpperCase().contains("ATENCAO") ? "/images/roca-atencao.png"
+                : "/images/roca-estiagem.png";
+        card.getChildren().add(imageView(artwork, 170, 112));
         Object rawCrops = water.get("culturas");
         if (rawCrops instanceof List<?> crops) {
             for (Object item : crops) {
@@ -491,6 +501,47 @@ public class ManejoCaatingueiroDesktop extends Application {
         return card;
     }
 
+    private void showProfile() {
+        Usuario user = requireCurrentUser();
+        content = new VBox(18);
+        content.setPadding(new Insets(28));
+        Label title = new Label("Meu perfil e propriedade");
+        title.getStyleClass().add("page-title");
+        Label subtitle = new Label("Confira os dados informados no cadastro. Para alterar informações, utilize o fluxo de cadastro/atualização disponível na versão de serviço.");
+        subtitle.getStyleClass().add("muted");
+        VBox personal = sectionCard("Dados do agricultor", "Identificação da conta");
+        personal.getChildren().addAll(
+                profileLine("Nome", user.getNome()),
+                profileLine("E-mail", user.getEmail()),
+                profileLine("Telefone", user.getTelefone()),
+                profileLine("Perfil de acesso", String.valueOf(user.getPerfil())),
+                profileLine("Abastecimento", String.valueOf(user.getAbastecimento())),
+                profileLine("Consentimento de localização", user.isConsentimentoLocalizacao() ? "Autorizado" : "Não autorizado")
+        );
+        VBox productive = sectionCard("Perfil produtivo", "Dados utilizados na estimativa de consumo hídrico");
+        var pp = user.getPerfilProdutivo();
+        if (pp != null) {
+            productive.getChildren().addAll(
+                    profileLine("Pessoas na família", String.valueOf(pp.getNumeroPessoas())),
+                    profileLine("Bovinos", String.valueOf(pp.getBovinos())),
+                    profileLine("Caprinos/ovinos", String.valueOf(pp.getCaprinosOvinos())),
+                    profileLine("Aves", String.valueOf(pp.getAves())),
+                    profileLine("Área irrigada", String.valueOf(pp.getAreaIrrigadaM2()) + " m²"),
+                    profileLine("Cavalos/jumentos", String.valueOf(pp.getCavalosJumentos())),
+                    profileLine("Suínos", String.valueOf(pp.getSuinos()))
+            );
+        }
+        content.getChildren().addAll(title, subtitle, personal, productive);
+        root.setCenter(wrap(content));
+        showFeedback("Dados do perfil carregados da conta local.");
+    }
+
+    private Label profileLine(String label, String value) {
+        Label line = new Label(label + ":  " + (value == null ? "—" : value));
+        line.getStyleClass().add("body-copy");
+        return line;
+    }
+
     private void showPlanting() {
         try {
             Map<String, Object> result = plantioService.avaliarAptidao(localidadeId, requireCurrentUser());
@@ -502,69 +553,9 @@ public class ManejoCaatingueiroDesktop extends Application {
             description.getStyleClass().add("muted");
             content.getChildren().addAll(title, description);
             content.getChildren().add(buildPrecipitationForm());
-            Usuario user = requireCurrentUser();
-            if (perfilPodeAtualizarClima(user)) {
-                Button refreshClimate = new Button("Atualizar dados climáticos externos");
-                refreshClimate.getStyleClass().add("button-secondary");
-                refreshClimate.setOnAction(event -> {
-                    try {
-                        Map<String, Object> update = climaIngestionService.atualizar(localidadeId);
-                        showFeedback("Dados climáticos atualizados: "
-                                + update.get("diasRecentesAtualizados") + " dias recentes.");
-                        showPlanting();
-                    } catch (RuntimeException error) {
-                        showError("Não foi possível atualizar os dados climáticos: " + error.getMessage());
-                    }
-                });
-                content.getChildren().add(refreshClimate);
-            }
             VBox autonomy = metricCard("AUTONOMIA ESTIMADA", value(result.get("autonomiaDias")) + " dias",
                     "Status: " + value(result.get("status")), "olive");
             content.getChildren().add(autonomy);
-
-            List<Cultura> cultures = plantioService.listarCulturas();
-            if (!cultures.isEmpty()) {
-                VBox calibration = sectionCard("Calibrar limiar de plantio",
-                        "Ajuste o limiar de referência para sua propriedade");
-                ComboBox<Cultura> cropToCalibrate = new ComboBox<>(FXCollections.observableArrayList(cultures));
-                cropToCalibrate.setConverter(new javafx.util.StringConverter<>() {
-                    @Override
-                    public String toString(Cultura value) {
-                        return value == null ? "" : value.getNome();
-                    }
-
-                    @Override
-                    public Cultura fromString(String value) {
-                        return null;
-                    }
-                });
-                cropToCalibrate.getSelectionModel().selectFirst();
-                TextField threshold = new TextField();
-                threshold.setPromptText("Limiar de chuva em mm");
-                cropToCalibrate.setOnAction(event -> {
-                    Cultura selected = cropToCalibrate.getValue();
-                    if (selected != null) {
-                        threshold.setText(value(selected.getLimiarPadraoMm()));
-                    }
-                });
-                threshold.setText(value(cropToCalibrate.getValue().getLimiarPadraoMm()));
-                Button saveThreshold = new Button("Salvar limiar");
-                saveThreshold.getStyleClass().add("button-secondary");
-                saveThreshold.setOnAction(event -> {
-                    try {
-                        Cultura selected = cropToCalibrate.getValue();
-                        double millimeters = Double.parseDouble(threshold.getText().trim().replace(',', '.'));
-                        plantioService.calibrarLimiar(selected.getId(), user.getId(), millimeters);
-                        sincronizacaoService.registrarPendencia(user.getId(), "limiar_plantio",
-                                "ATUALIZAR", selected.getId().toString());
-                        showFeedback("Limiar de plantio atualizado para " + selected.getNome() + ".");
-                    } catch (RuntimeException error) {
-                        showError("Não foi possível calibrar o limiar: " + error.getMessage());
-                    }
-                });
-                calibration.getChildren().addAll(cropToCalibrate, threshold, saveThreshold);
-                content.getChildren().add(calibration);
-            }
 
             Object crops = result.get("culturas");
             if (crops instanceof List<?> list) {
@@ -599,50 +590,7 @@ public class ManejoCaatingueiroDesktop extends Application {
             description.getStyleClass().add("muted");
             content.getChildren().addAll(title, description);
 
-            Usuario user = requireCurrentUser();
-            VBox createForm = sectionCard("Cadastrar reservatório", "Adicione uma fonte de água à sua propriedade");
-            TextField name = new TextField();
-            name.setPromptText("Nome do reservatório");
-            ComboBox<String> type = new ComboBox<>(FXCollections.observableArrayList(
-                    "CISTERNA", "POCO", "ACUDE", "TANQUE"));
-            type.getSelectionModel().selectFirst();
-            TextField capacityInput = new TextField();
-            capacityInput.setPromptText("Capacidade em litros");
-            TextField initialLevel = new TextField("100");
-            initialLevel.setPromptText("Nível atual em %");
-            CheckBox communityConsent = new CheckBox(
-                    "Consentir com a inclusão agregada no monitor comunitário");
-            Button createReservoir = new Button("Cadastrar reservatório");
-            createReservoir.getStyleClass().add("button-primary");
-            createReservoir.setOnAction(event -> {
-                try {
-                    Reservatorio reservoir = new Reservatorio();
-                    reservoir.setNome(name.getText().trim());
-                    reservoir.setTipo(type.getValue());
-                    reservoir.setLocalidadeId(user.getLocalidadeId());
-                    reservoir.setCapacidadeLitros(Double.parseDouble(capacityInput.getText().trim().replace(',', '.')));
-                    reservoir.setNivelPercentual(Double.parseDouble(initialLevel.getText().trim().replace(',', '.')));
-                    reservoir.setConsentimentoAgregado(communityConsent.isSelected());
-                    Reservatorio saved = reservatorioService.salvar(reservoir, user.getId());
-                    sincronizacaoService.registrarPendencia(user.getId(), "reservatorio", "CRIAR",
-                            saved.getId().toString());
-                    showFeedback("Reservatório cadastrado.");
-                    showReservoirs();
-                } catch (RuntimeException error) {
-                    showError("Não foi possível cadastrar o reservatório: " + error.getMessage());
-                }
-            });
-            createForm.getChildren().addAll(name, type, capacityInput, initialLevel, communityConsent, createReservoir);
-            content.getChildren().add(createForm);
-
-            List<Reservatorio> reservoirs = reservatorioService.listarPorUsuario(user.getId());
-            if (reservoirs.isEmpty()) {
-                Label empty = new Label("Ainda não há reservatórios cadastrados nesta propriedade.");
-                empty.getStyleClass().add("muted");
-                content.getChildren().add(empty);
-            }
-
-            for (Reservatorio reservoir : reservoirs) {
+            for (Reservatorio reservoir : reservatorioService.listarPorUsuario(requireCurrentUser().getId())) {
                 VBox card = sectionCard(reservoir.getNome(), reservoir.getTipo());
                 double level = reservoir.getNivelPercentual() == null ? 0 : reservoir.getNivelPercentual();
                 ProgressBar progress = new ProgressBar(Math.max(0, Math.min(1, level / 100)));
@@ -655,8 +603,6 @@ public class ManejoCaatingueiroDesktop extends Application {
                 newLevel.setPromptText("Novo nível em %");
                 TextField checklistItem = new TextField();
                 checklistItem.setPromptText("Item do checklist sanitário");
-                CheckBox checklistConforme = new CheckBox("Item conforme");
-                checklistConforme.setSelected(true);
                 Button saveLevel = new Button("Registrar nível");
                 saveLevel.setOnAction(event -> {
                     try {
@@ -673,7 +619,7 @@ public class ManejoCaatingueiroDesktop extends Application {
                 saveChecklist.setOnAction(event -> {
                     try {
                         reservatorioService.registrarChecklist(reservoir.getId(), usuarioAtual.getId(),
-                                checklistItem.getText(), checklistConforme.isSelected());
+                                checklistItem.getText(), true);
                         sincronizacaoService.registrarPendencia(usuarioAtual.getId(), "checklist_sanitario", "CRIAR", reservoir.getId().toString());
                         showFeedback("Checklist sanitário registrado.");
                         showReservoirs();
@@ -682,7 +628,7 @@ public class ManejoCaatingueiroDesktop extends Application {
                     }
                 });
                 card.getChildren().addAll(levelLabel, progress, capacity, newLevel, saveLevel,
-                        checklistItem, checklistConforme, saveChecklist);
+                        checklistItem, saveChecklist);
                 content.getChildren().add(card);
             }
             root.setCenter(wrap(content));
@@ -701,53 +647,17 @@ public class ManejoCaatingueiroDesktop extends Application {
             MonitorComunitario monitor = comunidadService.monitorLocalidade(localidadeId);
             HBox summary = new HBox(16,
                     metricCard("AVISOS ATIVOS", String.valueOf(monitor.getTotalAvisos()), "Mural local", "ochre"),
-                    metricCard("PARTICIPANTES", String.valueOf(monitor.getParticipantes()), "Resumo agregado", "olive"),
-                    metricCard("NÍVEIS CRÍTICOS", String.valueOf(monitor.getReservatoriosCriticos()),
-                            "Dados agregados", "ochre"),
-                    metricCard("EM ATENÇÃO", String.valueOf(monitor.getReservatoriosEmAtencao()),
-                            "Dados agregados", "blue"),
-                    metricCard("RISCOS SANITÁRIOS", String.valueOf(monitor.getRiscosSanitarios()),
-                            "Dados agregados", "ochre")
+                    metricCard("PARTICIPANTES", String.valueOf(monitor.getParticipantes()), "Resumo agregado", "olive")
             );
             summary.getChildren().forEach(node -> HBox.setHgrow(node, Priority.ALWAYS));
             content.getChildren().addAll(title, summary);
-            for (var alert : alertaService.consultarAtivos(localidadeId)) {
+            for (var alert : springContext.getBean(com.manejocaatingueiro.service.AlertaService.class)
+                    .consultarAtivos(localidadeId)) {
                 VBox alertCard = sectionCard(alert.getTipo(), "Severidade: " + alert.getSeveridade());
                 Label message = new Label(alert.getMensagem());
                 message.setWrapText(true);
                 alertCard.getChildren().add(message);
                 content.getChildren().add(alertCard);
-            }
-
-            if (perfilPodeEmitirAlertas(usuarioAtual)) {
-                VBox alertForm = sectionCard("Emitir alerta comunitário",
-                        "O alerta ficará ativo por 24 horas e será visível para a localidade");
-                TextField alertType = new TextField();
-                alertType.setPromptText("Tipo do alerta");
-                ComboBox<String> severity = new ComboBox<>(FXCollections.observableArrayList(
-                        "INFORMATIVO", "ATENCAO", "CRITICO"));
-                severity.getSelectionModel().selectFirst();
-                TextArea alertMessage = new TextArea();
-                alertMessage.setPromptText("Mensagem do alerta");
-                alertMessage.setPrefRowCount(3);
-                TextField alertSource = new TextField("Operação local");
-                alertSource.setPromptText("Fonte");
-                Button emit = new Button("Publicar alerta");
-                emit.getStyleClass().add("button-primary");
-                emit.setOnAction(event -> {
-                    try {
-                        var alert = alertaService.publicar(localidadeId, alertType.getText().trim(),
-                                severity.getValue(), alertMessage.getText().trim(), alertSource.getText().trim());
-                        sincronizacaoService.registrarPendencia(usuarioAtual.getId(), "alerta_climatico",
-                                "PUBLICAR", alert.getId() == null ? null : alert.getId().toString());
-                        showFeedback("Alerta publicado.");
-                        showCommunity();
-                    } catch (RuntimeException error) {
-                        showError("Não foi possível publicar o alerta: " + error.getMessage());
-                    }
-                });
-                alertForm.getChildren().addAll(alertType, severity, alertMessage, alertSource, emit);
-                content.getChildren().add(alertForm);
             }
 
             VBox form = sectionCard("Publicar aviso", "Compartilhe um recado ou oferta com a localidade");
@@ -917,191 +827,32 @@ public class ManejoCaatingueiroDesktop extends Application {
     private void showRequests() {
         try {
             Usuario user = requireCurrentUser();
-            boolean canManage = perfilPodeGerirSolicitacoes(user);
             content = new VBox(18);
             content.setPadding(new Insets(28));
             Label title = new Label("Solicitações de água");
             title.getStyleClass().add("page-title");
-            content.getChildren().add(title);
-
-            if (solicitacaoAguaAtiva) {
-                List<Reservatorio> reservoirs = reservatorioService.listarPorUsuario(user.getId());
-                VBox form = sectionCard("Solicitar apoio hídrico", "Disponível para reservatórios com nível de até 25%");
-                ComboBox<Reservatorio> reservoirChoice = new ComboBox<>(FXCollections.observableArrayList(reservoirs));
-                reservoirChoice.setConverter(new javafx.util.StringConverter<>() {
-                    @Override
-                    public String toString(Reservatorio value) {
-                        return value == null ? "" : value.getNome() + " — "
-                                + ManejoCaatingueiroDesktop.value(value.getNivelPercentual()) + "%";
-                    }
-
-                    @Override
-                    public Reservatorio fromString(String value) {
-                        return null;
-                    }
-                });
-                if (!reservoirs.isEmpty()) {
-                    reservoirChoice.getSelectionModel().selectFirst();
-                }
-                TextArea reason = new TextArea();
-                reason.setPromptText("Descreva o motivo da solicitação");
-                reason.setPrefRowCount(3);
-                Button submit = new Button("Enviar solicitação");
-                submit.getStyleClass().add("button-primary");
-                submit.setDisable(reservoirs.isEmpty());
-                submit.setOnAction(event -> {
-                    try {
-                        var request = solicitacaoAguaService.abrir(user,
-                                reservoirChoice.getValue().getId(), reason.getText());
-                        sincronizacaoService.registrarPendencia(user.getId(), "solicitacao_agua",
-                                "CRIAR", request.getId().toString());
-                        showFeedback("Solicitação enviada.");
-                        showRequests();
-                    } catch (RuntimeException error) {
-                        showError("Não foi possível enviar a solicitação: " + error.getMessage());
-                    }
-                });
-                form.getChildren().addAll(reservoirChoice, reason, submit);
-                if (reservoirs.isEmpty()) {
-                    Label noReservoirs = new Label("Cadastre um reservatório antes de solicitar apoio.");
-                    noReservoirs.getStyleClass().add("muted");
-                    form.getChildren().add(noReservoirs);
-                }
-                content.getChildren().add(form);
-            } else {
-                Label gate = new Label(
-                        "A abertura está desativada até a validação do piloto e a pactuação institucional (RN14).");
-                gate.getStyleClass().add("muted");
-                content.getChildren().add(gate);
-            }
-
-            List<com.manejocaatingueiro.model.SolicitacaoAgua> requests =
-                    solicitacaoAguaService.listar(user, null, canManage);
-            if (requests.isEmpty()) {
-                Label empty = new Label("Não há solicitações disponíveis para este perfil.");
-                empty.getStyleClass().add("muted");
-                content.getChildren().add(empty);
-            }
-            for (var request : requests) {
-                VBox card = sectionCard("Solicitação " + request.getId(),
-                        request.getStatus() + " · " + request.getMotivo());
-                if (canManage) {
-                    List<StatusSolicitacaoAgua> nextStatuses = proximosStatus(request.getStatus());
-                    if (!nextStatuses.isEmpty()) {
-                        HBox actionRow = new HBox(10);
-                        ComboBox<StatusSolicitacaoAgua> nextStatus =
-                                new ComboBox<>(FXCollections.observableArrayList(nextStatuses));
-                        nextStatus.getSelectionModel().selectFirst();
-                        Button update = new Button("Atualizar status");
-                        update.setOnAction(event -> {
-                            try {
-                                solicitacaoAguaService.atualizarStatus(request.getId(), user,
-                                        nextStatus.getValue());
-                                sincronizacaoService.registrarPendencia(user.getId(), "solicitacao_agua",
-                                        "ATUALIZAR_STATUS", request.getId().toString());
-                                showFeedback("Status da solicitação atualizado.");
-                                showRequests();
-                            } catch (RuntimeException error) {
-                                showError("Não foi possível atualizar o status: " + error.getMessage());
-                            }
-                        });
-                        actionRow.getChildren().addAll(nextStatus, update);
-                        card.getChildren().add(actionRow);
-                    }
-                }
-                content.getChildren().add(card);
+            Label gate = new Label("Canal desativado até validação do piloto e pactuação institucional (RN14).");
+            gate.getStyleClass().add("muted");
+            content.getChildren().addAll(title, gate);
+            for (var request : solicitacaoAguaService.listar(user, null, false)) {
+                content.getChildren().add(sectionCard("Solicitação " + request.getId(),
+                        request.getStatus() + " · " + request.getMotivo()));
             }
             root.setCenter(wrap(content));
-            showFeedback(canManage
-                    ? "Exibindo solicitações da localidade; dados pessoais permanecem protegidos."
-                    : "Exibindo apenas as solicitações da sua propriedade.");
         } catch (RuntimeException error) {
             showError("Não foi possível carregar as solicitações: " + error.getMessage());
         }
     }
 
-    private void showAdministration() {
-        if (usuarioAtual == null || usuarioAtual.getPerfil() != PerfilUsuario.ADMIN) {
-            showError("Esta tela está disponível apenas para administradores.");
-            return;
-        }
-        try {
-            ParametrosConsumo current = parametrosConsumoService.consultar();
-            content = new VBox(18);
-            content.setPadding(new Insets(28));
-            Label title = new Label("Administração");
-            title.getStyleClass().add("page-title");
-            Label description = new Label("Parâmetros globais de consumo hídrico. Alterações afetam os cálculos de todas as propriedades.");
-            description.getStyleClass().add("muted");
-
-            VBox form = sectionCard("Parâmetros de consumo", "Informe a fonte e valores dentro dos limites operacionais");
-            TextField cattle = numberField("Bovinos (50–53 L/cabeça/dia)", value(current.getBovinosLitrosDia()));
-            TextField goats = numberField("Caprinos e ovinos (L/cabeça/dia)", value(current.getCaprinosOvinosLitrosDia()));
-            TextField birds = numberField("Aves (L/ave/dia)", value(current.getAvesLitrosDia()));
-            TextField equines = numberField("Equinos (L/cabeça/dia)", value(current.getEquinosLitrosDia()));
-            TextField pigs = numberField("Suínos (L/cabeça/dia)", value(current.getSuinosLitrosDia()));
-            TextField irrigation = numberField("Irrigação (L/m²/dia)", value(current.getIrrigacaoLitrosM2Dia()));
-            TextField source = new TextField(current.getFonte());
-            source.setPromptText("Fonte dos parâmetros");
-            Label version = new Label("Versão atual: " + current.getVersao()
-                    + " · atualizado em " + formatInstant(current.getAtualizadoEm()));
-            version.getStyleClass().add("muted");
-            Button save = new Button("Salvar parâmetros globais");
-            save.getStyleClass().add("button-primary");
-            save.setOnAction(event -> {
-                try {
-                    ParametrosConsumo updated = new ParametrosConsumo();
-                    updated.setBovinosLitrosDia(parseDecimal(cattle));
-                    updated.setCaprinosOvinosLitrosDia(parseDecimal(goats));
-                    updated.setAvesLitrosDia(parseDecimal(birds));
-                    updated.setEquinosLitrosDia(parseDecimal(equines));
-                    updated.setSuinosLitrosDia(parseDecimal(pigs));
-                    updated.setIrrigacaoLitrosM2Dia(parseDecimal(irrigation));
-                    updated.setFonte(source.getText().trim());
-                    ParametrosConsumo saved = parametrosConsumoService.atualizar(updated);
-                    showFeedback("Parâmetros atualizados para " + saved.getVersao() + ".");
-                    showAdministration();
-                } catch (RuntimeException error) {
-                    showError("Não foi possível atualizar os parâmetros: " + error.getMessage());
-                }
-            });
-            form.getChildren().addAll(cattle, goats, birds, equines, pigs, irrigation, source, version, save);
-            content.getChildren().addAll(title, description, form);
-            root.setCenter(wrap(content));
-            showFeedback("Configuração restrita ao perfil administrativo.");
-        } catch (RuntimeException error) {
-            showError("Não foi possível carregar a administração: " + error.getMessage());
-        }
-    }
-
-    private List<StatusSolicitacaoAgua> proximosStatus(StatusSolicitacaoAgua atual) {
-        return switch (atual) {
-            case PENDENTE -> List.of(StatusSolicitacaoAgua.AGENDADA, StatusSolicitacaoAgua.CANCELADA);
-            case AGENDADA -> List.of(StatusSolicitacaoAgua.ATENDIDA, StatusSolicitacaoAgua.CANCELADA);
-            case ATENDIDA, CANCELADA -> List.of();
-        };
-    }
-
-    private boolean perfilPodeGerirSolicitacoes(Usuario user) {
-        return user.getPerfil() == PerfilUsuario.ADMIN
-                || user.getPerfil() == PerfilUsuario.GESTOR_PUBLICO
-                || user.getPerfil() == PerfilUsuario.LIDER_COMUNITARIO;
-    }
-
-    private boolean perfilPodeEmitirAlertas(Usuario user) {
-        return perfilPodeGerirSolicitacoes(user);
-    }
-
-    private boolean perfilPodeAtualizarClima(Usuario user) {
-        return perfilPodeGerirSolicitacoes(user);
-    }
-
-    private double parseDecimal(TextField field) {
-        try {
-            return Double.parseDouble(field.getText().trim().replace(',', '.'));
-        } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Informe um valor numérico válido.");
-        }
+    private ImageView imageView(String resource, double width, double height) {
+        var stream = getClass().getResourceAsStream(resource);
+        if (stream == null) return new ImageView();
+        ImageView view = new ImageView(new Image(stream));
+        view.setFitWidth(width);
+        view.setFitHeight(height);
+        view.setPreserveRatio(true);
+        view.setSmooth(true);
+        return view;
     }
 
     private VBox metricCard(String title, String value, String detail, String colorClass) {

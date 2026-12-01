@@ -51,12 +51,15 @@ class ManejoCaatingueiroApplicationTests {
         usuario.setPerfilProdutivo(new PerfilProdutivo(5, 2, 2, 10, 300));
 
         var resultado = plantioService.avaliarAptidao(1, usuario);
-        assertThat(resultado).containsKeys("autonomiaDias", "calculoAutossuficiencia");
+        assertThat(resultado).containsKey("autonomiaDias");
+        assertThat(resultado).containsKey("calculoAutossuficiencia");
         assertThat(resultado.get("calculoAutossuficiencia"))
                 .isInstanceOf(com.manejocaatingueiro.model.CalculoAutossuficiencia.class);
         assertThat(resultado.get("culturas")).isNotNull();
-        java.util.Map<?, ?> cultura = (java.util.Map<?, ?>) ((java.util.List<?>) resultado.get("culturas")).get(0);
-        assertThat(java.util.List.of("resultadoViabilidade", "sugestaoPlantio", "serieHistoricaClimatica"))
-                .allMatch(cultura::containsKey);
+        java.util.Map<String, Object> cultura =
+                (java.util.Map<String, Object>) ((java.util.List<?>) resultado.get("culturas")).get(0);
+        assertThat(cultura).containsKey("resultadoViabilidade");
+        assertThat(cultura).containsKey("sugestaoPlantio");
+        assertThat(cultura).containsKey("serieHistoricaClimatica");
     }
 }

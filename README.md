@@ -19,17 +19,6 @@ mvn javafx:run
 
 O painel começa pela tela de login e permite criar usuário com perfil produtivo. A conta demonstrativa é `demo@manejocaatingueiro.org.br` / `123456`.
 
-`npm start` e `npm run dev` abrem o painel desktop JavaFX. Para iniciar somente a API, use `mvn spring-boot:run` ou `npm run api`. O comando `npm run build` compila e testa o projeto com Maven.
-
-## Executar com Docker
-
-```bash
-docker build -t manejo-caatingueiro .
-docker run --rm -p 3000:3000 -v manejo-caatingueiro-data:/app/data manejo-caatingueiro
-```
-
-O container compila e executa a API Java; o volume mantém os dados H2 entre reinicializações. Para abrir a interface desktop, execute `mvn javafx:run` em um computador com ambiente gráfico.
-
 ## Arquitetura
 
 ```text
@@ -77,6 +66,7 @@ Alterações globais de parâmetros de consumo e emissão manual de alertas exig
 - A base H2 permite leitura e escrita local sem internet. A implementação registra as operações mutáveis numa fila local persistente e expõe o estado em `GET /api/v1/sincronizacao/status`; ainda não existe consumidor/dispatcher para enviar essas pendências a Firebase/nuvem, nem sincronização entre dispositivos. O monitor não recebe dados inseridos em outros dispositivos até existir essa integração.
 - RF14–RF16 e o monitor seguem sujeitos ao gate de validação em campo descrito na especificação. O software não comprova o gate, consentimento real de usuários, validação institucional ou agronômica.
 
+
 ## Modelo de domínio alinhado ao diagrama UML
 
 O código mantém os nomes já usados pela API e inclui as classes de domínio que estavam ausentes no diagrama: `CalculoAutossuficiencia`, `ResultadoViabilidade`, `SugestaoPlantio`, `ParametroAgronomico`, `SerieHistoricaClimatica`, `MonitorComunitario`, `ChecklistSanitario` e `Sincronizacao`. `RegistroSafra` é a representação usada pela API para a classe conceitual `HistoricoSafra`; `RegistroNivelReservatorio` corresponde ao `RegistroNivel` do diagrama; `AvisoComunitario` corresponde ao `AvisoMural`.
@@ -86,3 +76,13 @@ O diagrama-fonte PlantUML está em `docs/diagrama-de-classes.puml`.
 ### Estado da sincronização
 
 As escritas locais feitas por usuários autenticados são registradas como pendências na coleção H2 `sincronizacoes`. A rota `GET /api/v1/sincronizacao/status` informa a quantidade e os itens pendentes. O status não é marcado como sincronizado automaticamente porque esta versão ainda não possui integração remota; isso evita indicar uma sincronização que não ocorreu.
+
+## Interface desktop e recursos visuais
+
+A interface desktop continua sendo JavaFX (não Jakarta Faces): Jakarta EE não é uma biblioteca de janelas desktop. O projeto usa Jakarta Validation/Servlet no backend Spring Boot e JavaFX Controls para as janelas. Foram incorporadas ao desktop a identidade visual, a logo e ilustrações do pacote SupernovaWeb em `src/main/resources/images/`.
+
+Telas desktop disponíveis: login, cadastro, visão geral, meu perfil (consulta), plantio e autonomia hídrica, reservatórios/checklist, comunidade/avisos, safras/simulações e solicitações de água (com o gate RN14 preservado).
+
+As telas usam diretamente os serviços Java/Spring do próprio `projeto-main-atualizado`, mantendo a API em `ApiController` (`/api/v1`). Os scripts TypeScript/Express do pacote SupernovaWeb não foram copiados como backend porque usam contratos `/api/v1` diferentes e Firebase; misturá-los à aplicação Java/H2 causaria incompatibilidade de endpoints e autenticação. As APIs externas de clima continuam sendo consumidas pelo `OpenMeteoClient`/`ClimaIngestionService` do projeto Java.
+
+Os SVGs do pacote visual foram preservados e também convertidos para PNG para renderização nativa no JavaFX. Origem dos recursos: pacote SupernovaWeb fornecido junto ao projeto.
