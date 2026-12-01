@@ -1,0 +1,7 @@
+INFO  ManejoCaatingueiroApplication : Sistema Manejo Caatingueiro iniciado
+INFO  UsuarioService : Tentativa de autenticação para usuário: inexistente@example.com
+WARN  UsuarioService : Login sem usuário encontrado: inexistente@example.com
+DEBUG UsuarioService : Iniciando registro de usuário
+ERROR ApiExceptionHandler : Erro não tratado durante o processamento da requisição
+
+Nenhum println, nenhuma senha e nenhum hash de senha aparecem no log.

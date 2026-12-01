@@ -10,6 +10,7 @@ import com.manejocaatingueiro.repository.ReservatorioRepository;
 import com.manejocaatingueiro.repository.SolicitacaoAguaRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 
@@ -17,18 +18,12 @@ import java.time.Instant;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class SolicitacaoAguaService {
     private final SolicitacaoAguaRepository solicitacaoRepository;
     private final ReservatorioRepository reservatorioRepository;
-    private final boolean habilitada;
-
-    public SolicitacaoAguaService(SolicitacaoAguaRepository solicitacaoRepository,
-                                  ReservatorioRepository reservatorioRepository,
-                                  @Value("${solicitacao-agua.ativo:false}") boolean habilitada) {
-        this.solicitacaoRepository = solicitacaoRepository;
-        this.reservatorioRepository = reservatorioRepository;
-        this.habilitada = habilitada;
-    }
+    @Value("${solicitacao-agua.ativo:false}")
+    private boolean habilitada;
 
     public SolicitacaoAgua abrir(Usuario usuario, Long reservatorioId, String motivo) {
         if (!habilitada) {

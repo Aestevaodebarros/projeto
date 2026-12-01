@@ -4,17 +4,15 @@ import com.manejocaatingueiro.model.PendenciaSincronizacao;
 import com.manejocaatingueiro.model.Sincronizacao;
 import com.manejocaatingueiro.repository.SincronizacaoRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class SincronizacaoService {
     private final SincronizacaoRepository repository;
-
-    public SincronizacaoService(SincronizacaoRepository repository) {
-        this.repository = repository;
-    }
 
     public Sincronizacao consultar(Long usuarioId) {
         if (usuarioId == null) throw new IllegalArgumentException("Usuário é obrigatório.");

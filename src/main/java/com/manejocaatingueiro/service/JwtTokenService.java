@@ -7,6 +7,7 @@ import com.manejocaatingueiro.infrastructure.persistence.JdbcDocumentStore;
 import com.manejocaatingueiro.model.Usuario;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -21,6 +22,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class JwtTokenService {
     private static final String COLECAO_CHAVES = "chaves_seguranca";
     private static final String ID_CHAVE = "jwt_hs256";
@@ -30,10 +32,6 @@ public class JwtTokenService {
     private final ObjectMapper objectMapper;
     private byte[] chave;
 
-    public JwtTokenService(JdbcDocumentStore store, ObjectMapper objectMapper) {
-        this.store = store;
-        this.objectMapper = objectMapper;
-    }
 
     @PostConstruct
     synchronized void inicializarChave() {

@@ -1,0 +1,11 @@
+ pom.xml                                            | 19 +++++++
+ .../ManejoCaatingueiroApplication.java             |  3 ++
+ .../controller/ApiController.java                  | 23 +--------
+ .../controller/ApiExceptionHandler.java            |  8 ++-
+ .../infrastructure/persistence/JdbcAlertaRepository.java | 13 +++-
+ .../infrastructure/persistence/JdbcUsuarioRepository.java | 17 +++-
+ .../model/AlertaClimatico.java                     | 39 ++---
+ .../model/Usuario.java                             | 59 +++---
+ .../service/*.java                                 | 84 ++---
+ src/main/resources/application.properties          |  2 +
+ 21 files changed, 146 insertions(+), 145 deletions(-)

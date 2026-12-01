@@ -6,6 +6,7 @@ import com.manejocaatingueiro.model.Precipitacao;
 import com.manejocaatingueiro.repository.ClimaRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class ClimaIngestionService {
     private static final String FONTE_RECENTE = "OPEN_METEO";
     private static final String FONTE_CLIMATOLOGIA = "OPEN_METEO_ARCHIVE_10_ANOS";
@@ -22,10 +24,6 @@ public class ClimaIngestionService {
     private final ClimaRepository climaRepository;
     private final OpenMeteoClient openMeteoClient;
 
-    public ClimaIngestionService(ClimaRepository climaRepository, OpenMeteoClient openMeteoClient) {
-        this.climaRepository = climaRepository;
-        this.openMeteoClient = openMeteoClient;
-    }
 
     @Scheduled(fixedDelayString = "${clima.ingestao.intervalo-ms:86400000}",
             initialDelayString = "${clima.ingestao.atraso-inicial-ms:600000}")

@@ -6,6 +6,7 @@ import com.manejocaatingueiro.model.ClimatologiaMensal;
 import com.manejocaatingueiro.domain.exception.RecursoNaoEncontradoException;
 import com.manejocaatingueiro.repository.ClimaRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -17,12 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class ClimaService {
     private final ClimaRepository climaRepository;
-
-    public ClimaService(ClimaRepository climaRepository) {
-        this.climaRepository = climaRepository;
-    }
 
     public List<Localidade> listarLocalidades() {
         return climaRepository.listarLocalidades();

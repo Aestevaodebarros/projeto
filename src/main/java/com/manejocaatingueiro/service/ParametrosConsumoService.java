@@ -3,16 +3,14 @@ package com.manejocaatingueiro.service;
 import com.manejocaatingueiro.model.ParametrosConsumo;
 import com.manejocaatingueiro.repository.ParametrosConsumoRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 
 @Service
+@RequiredArgsConstructor
 public class ParametrosConsumoService {
     private final ParametrosConsumoRepository repository;
-
-    public ParametrosConsumoService(ParametrosConsumoRepository repository) {
-        this.repository = repository;
-    }
 
     public ParametrosConsumo consultar() {
         return repository.buscar().orElseGet(ParametrosConsumo::new);

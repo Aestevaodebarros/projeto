@@ -39,7 +39,22 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
     @Override
     public Usuario salvar(Usuario usuario) {
         if (usuario.getId() == null) {
-            usuario.setId(store.proximoId(COLECAO));
+            Long id = store.proximoId(COLECAO);
+            usuario = new Usuario(
+                    id,
+                    usuario.getNome(),
+                    usuario.getEmail(),
+                    usuario.getTelefone(),
+                    usuario.getSenhaHash(),
+                    usuario.getPerfil(),
+                    usuario.getAbastecimento(),
+                    usuario.getLocalidadeId(),
+                    usuario.getPerfilProdutivo(),
+                    usuario.isEmailVerificado(),
+                    usuario.isConsentimentoLocalizacao(),
+                    usuario.getCreatedAt(),
+                    usuario.getUpdatedAt()
+            );
         }
         return store.salvar(COLECAO, usuario.getId().toString(), usuario.getLocalidadeId(), usuario);
     }

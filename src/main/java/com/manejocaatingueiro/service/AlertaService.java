@@ -5,23 +5,19 @@ import com.manejocaatingueiro.model.AlertaClimatico;
 import com.manejocaatingueiro.repository.AlertaRepository;
 import com.manejocaatingueiro.repository.ClimaRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class AlertaService {
     private final AlertaRepository alertaRepository;
     private final ClimaRepository climaRepository;
     private final ClimaService climaService;
 
-    public AlertaService(AlertaRepository alertaRepository, ClimaRepository climaRepository,
-                         ClimaService climaService) {
-        this.alertaRepository = alertaRepository;
-        this.climaRepository = climaRepository;
-        this.climaService = climaService;
-    }
 
     public List<AlertaClimatico> consultarAtivos(Integer localidadeId) {
         if (climaRepository.buscarLocalidade(localidadeId).isEmpty()) {

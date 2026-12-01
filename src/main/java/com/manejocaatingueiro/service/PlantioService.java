@@ -19,6 +19,7 @@ import com.manejocaatingueiro.repository.ClimaRepository;
 import com.manejocaatingueiro.repository.PlantioRepository;
 import com.manejocaatingueiro.repository.ReservatorioRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -32,20 +33,13 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class PlantioService {
     private final PlantioRepository plantioRepository;
     private final ClimaRepository climaRepository;
     private final ReservatorioRepository reservatorioRepository;
     private final ParametrosConsumoService parametrosConsumoService;
 
-    public PlantioService(PlantioRepository plantioRepository, ClimaRepository climaRepository,
-                         ReservatorioRepository reservatorioRepository,
-                         ParametrosConsumoService parametrosConsumoService) {
-        this.plantioRepository = plantioRepository;
-        this.climaRepository = climaRepository;
-        this.reservatorioRepository = reservatorioRepository;
-        this.parametrosConsumoService = parametrosConsumoService;
-    }
 
     public List<Cultura> listarCulturas() {
         return plantioRepository.listarCulturas();
