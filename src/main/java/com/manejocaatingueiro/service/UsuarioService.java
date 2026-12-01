@@ -9,24 +9,29 @@ import com.manejocaatingueiro.domain.exception.CredenciaisInvalidasException;
 import com.manejocaatingueiro.repository.UsuarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
-        this.usuarioRepository = usuarioRepository;
+    @jakarta.annotation.PostConstruct
+    void inicializarUsuarioDemo() {
         if (usuarioRepository.listar().isEmpty()) {
             usuarioRepository.salvar(criarUsuarioDemo());
         }
     }
 
     public Usuario registrar(Usuario usuario) {
+        log.debug("Iniciando registro de usuário");
         if (usuario == null
                 || vazio(usuario.getNome())
                 || vazio(usuario.getEmail())
@@ -61,17 +66,27 @@ public class UsuarioService {
         if (!vazio(usuario.getSenhaHash())) {
             novoUsuario.setSenhaHash(passwordEncoder.encode(usuario.getSenhaHash()));
         }
-        return usuarioRepository.salvar(novoUsuario);
+        Usuario registrado = usuarioRepository.salvar(novoUsuario);
+        log.info("Usuário cadastrado: {}", registrado.getEmail());
+        return registrado;
     }
 
     public Usuario autenticar(String email, String senha) {
+        log.info("Tentativa de autenticação para usuário: {}", email);
         if (vazio(email) || vazio(senha)) {
             throw new IllegalArgumentException("E-mail e senha são obrigatórios.");
         }
 
         Usuario usuario = usuarioRepository.buscarPorEmail(email)
-                .orElseThrow(CredenciaisInvalidasException::new);
+                .orElseGet(() -> {
+                    log.warn("Login sem usuário encontrado: {}", email);
+                    return null;
+                });
+        if (usuario == null) {
+            throw new CredenciaisInvalidasException();
+        }
         if (usuario.getSenhaHash() == null || !passwordEncoder.matches(senha, usuario.getSenhaHash())) {
+            log.warn("Credenciais inválidas para usuário: {}", email);
             throw new CredenciaisInvalidasException();
         }
         return usuario;

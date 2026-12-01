@@ -6,6 +6,7 @@ import com.manejocaatingueiro.model.Reservatorio;
 import com.manejocaatingueiro.repository.AvisoComunitarioRepository;
 import com.manejocaatingueiro.repository.ReservatorioRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -13,16 +14,12 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class ComunidadService {
     private static final int MINIMO_PARTICIPANTES_AGREGADO = 5;
     private final AvisoComunitarioRepository avisoRepository;
     private final ReservatorioRepository reservatorioRepository;
 
-    public ComunidadService(AvisoComunitarioRepository avisoRepository,
-                            ReservatorioRepository reservatorioRepository) {
-        this.avisoRepository = avisoRepository;
-        this.reservatorioRepository = reservatorioRepository;
-    }
 
     public List<AvisoComunitario> listar(Integer localidadeId) {
         Instant limite = Instant.now().minus(30, ChronoUnit.DAYS);

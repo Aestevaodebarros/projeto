@@ -26,7 +26,18 @@ public class JdbcAlertaRepository implements AlertaRepository {
     @Override
     public AlertaClimatico salvar(AlertaClimatico alerta) {
         if (alerta.getId() == null) {
-            alerta.setId(store.proximoId(COLECAO));
+            Long id = store.proximoId(COLECAO);
+            alerta = new AlertaClimatico(
+                    id,
+                    alerta.getLocalidadeId(),
+                    alerta.getTipo(),
+                    alerta.getSeveridade(),
+                    alerta.getMensagem(),
+                    alerta.getFonte(),
+                    alerta.getCriadoEm(),
+                    alerta.getValidoAte(),
+                    alerta.isAtivo()
+            );
         }
         return store.salvar(COLECAO, alerta.getId().toString(), alerta.getLocalidadeId(), alerta);
     }

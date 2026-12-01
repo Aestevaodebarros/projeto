@@ -1,0 +1,4 @@
+$ curl -sS http://localhost:3000/api/v1/health
+{"java":"Spring Boot","modoOperacao":"H2_PERSISTENTE","status":"OK"}
+
+Aplicação iniciada com sucesso na porta 3000.

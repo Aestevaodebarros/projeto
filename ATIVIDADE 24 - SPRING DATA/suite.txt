@@ -1,0 +1,6 @@
+$ mvn test
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+$ git diff --name-only HEAD -- src/test
+(nenhuma saída)

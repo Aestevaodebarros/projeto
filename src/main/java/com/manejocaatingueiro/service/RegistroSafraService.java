@@ -8,6 +8,7 @@ import com.manejocaatingueiro.model.Usuario;
 import com.manejocaatingueiro.repository.PlantioRepository;
 import com.manejocaatingueiro.repository.RegistroSafraRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class RegistroSafraService {
     private final RegistroSafraRepository safraRepository;
     private final PlantioRepository plantioRepository;
@@ -23,15 +25,6 @@ public class RegistroSafraService {
     private final AlertaService alertaService;
     private final UsuarioService usuarioService;
 
-    public RegistroSafraService(RegistroSafraRepository safraRepository, PlantioRepository plantioRepository,
-                                PlantioService plantioService, AlertaService alertaService,
-                                UsuarioService usuarioService) {
-        this.safraRepository = safraRepository;
-        this.plantioRepository = plantioRepository;
-        this.plantioService = plantioService;
-        this.alertaService = alertaService;
-        this.usuarioService = usuarioService;
-    }
 
     public RegistroSafra iniciar(Usuario usuario, Integer culturaId, LocalDate dataPlantio, String observacao) {
         Cultura cultura = plantioRepository.buscarCultura(culturaId)

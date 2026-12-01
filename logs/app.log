@@ -1,0 +1,39 @@
+2026-12-01T21:34:29.351Z  INFO 12465 --- [main] c.m.ManejoCaatingueiroApplication        : Starting ManejoCaatingueiroApplication using Java 25.0.5.0.2 with PID 12465 (/workspaces/projeto/target/classes started by codespace in /workspaces/projeto)
+2026-12-01T21:34:29.354Z  INFO 12465 --- [main] c.m.ManejoCaatingueiroApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T21:34:30.511Z  INFO 12465 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 3000 (http)
+2026-12-01T21:34:30.525Z  INFO 12465 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T21:34:30.525Z  INFO 12465 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-01T21:34:30.574Z  INFO 12465 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T21:34:30.575Z  INFO 12465 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1145 ms
+2026-12-01T21:34:30.624Z  INFO 12465 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T21:34:34.097Z  INFO 12465 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/manejo-caatingueiro user=SA
+2026-12-01T21:34:34.099Z  INFO 12465 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T21:34:34.857Z  INFO 12465 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 3000 (http) with context path '/'
+2026-12-01T21:34:34.868Z  INFO 12465 --- [main] c.m.ManejoCaatingueiroApplication        : Started ManejoCaatingueiroApplication in 5.964 seconds (process running for 6.256)
+2026-12-01T21:34:34.870Z  INFO 12465 --- [main] c.m.ManejoCaatingueiroApplication        : Sistema Manejo Caatingueiro iniciado
+2026-12-01T21:34:46.613Z  INFO 12465 --- [http-nio-3000-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T21:34:46.614Z  INFO 12465 --- [http-nio-3000-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T21:34:46.616Z  INFO 12465 --- [http-nio-3000-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-01T21:53:53.110Z  INFO 12465 --- [http-nio-3000-exec-5] c.m.service.UsuarioService               : Tentativa de autenticação para usuário: inexistente@example.com
+2026-12-01T21:54:17.860Z  INFO 12465 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-01T21:54:17.866Z  INFO 12465 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-01T21:55:13.628Z  INFO 22229 --- [main] c.m.ManejoCaatingueiroApplication        : Starting ManejoCaatingueiroApplication using Java 25.0.5.0.2 with PID 22229 (/workspaces/projeto/target/classes started by codespace in /workspaces/projeto)
+2026-12-01T21:55:13.631Z  INFO 22229 --- [main] c.m.ManejoCaatingueiroApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T21:55:14.836Z  INFO 22229 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 3000 (http)
+2026-12-01T21:55:14.849Z  INFO 22229 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T21:55:14.850Z  INFO 22229 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-01T21:55:14.896Z  INFO 22229 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T21:55:14.897Z  INFO 22229 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1208 ms
+2026-12-01T21:55:14.964Z  INFO 22229 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T21:55:15.200Z  INFO 22229 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/manejo-caatingueiro user=SA
+2026-12-01T21:55:15.201Z  INFO 22229 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T21:55:15.865Z  INFO 22229 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 3000 (http) with context path '/'
+2026-12-01T21:55:15.876Z  INFO 22229 --- [main] c.m.ManejoCaatingueiroApplication        : Started ManejoCaatingueiroApplication in 2.641 seconds (process running for 2.897)
+2026-12-01T21:55:15.878Z  INFO 22229 --- [main] c.m.ManejoCaatingueiroApplication        : Sistema Manejo Caatingueiro iniciado
+2026-12-01T21:55:20.808Z  INFO 22229 --- [http-nio-3000-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T21:55:20.809Z  INFO 22229 --- [http-nio-3000-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T21:55:20.814Z  INFO 22229 --- [http-nio-3000-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2026-12-01T21:58:29.810Z  INFO 22229 --- [http-nio-3000-exec-7] c.m.service.UsuarioService               : Tentativa de autenticação para usuário: inexistente@example.com
+2026-12-01T21:58:29.813Z  WARN 22229 --- [http-nio-3000-exec-7] c.m.service.UsuarioService               : Login sem usuário encontrado: inexistente@example.com
+2026-12-01T21:58:40.773Z  INFO 22229 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-01T21:58:40.779Z  INFO 22229 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

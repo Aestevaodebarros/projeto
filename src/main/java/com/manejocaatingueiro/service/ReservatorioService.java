@@ -6,18 +6,16 @@ import com.manejocaatingueiro.model.ChecklistSanitario;
 import com.manejocaatingueiro.domain.exception.RecursoNaoEncontradoException;
 import com.manejocaatingueiro.repository.ReservatorioRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ReservatorioService {
     private final ReservatorioRepository reservatorioRepository;
-
-    public ReservatorioService(ReservatorioRepository reservatorioRepository) {
-        this.reservatorioRepository = reservatorioRepository;
-    }
 
     public List<Reservatorio> listarPorLocalidade(Integer localidadeId) {
         return reservatorioRepository.listarPorLocalidade(localidadeId);

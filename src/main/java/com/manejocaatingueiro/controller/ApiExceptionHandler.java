@@ -4,8 +4,7 @@ import com.manejocaatingueiro.controller.dto.ApiErrorResponse;
 import com.manejocaatingueiro.domain.exception.ConflitoDeCadastroException;
 import com.manejocaatingueiro.domain.exception.CredenciaisInvalidasException;
 import com.manejocaatingueiro.domain.exception.RecursoNaoEncontradoException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -17,9 +16,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.Instant;
 
 @RestControllerAdvice
+@Slf4j
 public class ApiExceptionHandler {
-    private static final Logger logger = LoggerFactory.getLogger(ApiExceptionHandler.class);
-
     @ExceptionHandler(RecursoNaoEncontradoException.class)
     public ResponseEntity<ApiErrorResponse> tratarNaoEncontrado(RecursoNaoEncontradoException exception) {
         return resposta(HttpStatus.NOT_FOUND, exception.getMessage());
@@ -56,7 +54,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> tratarErroInterno(Exception exception) {
-        logger.error("Erro não tratado durante o processamento da requisição", exception);
+        log.error("Erro não tratado durante o processamento da requisição", exception);
         return resposta(HttpStatus.INTERNAL_SERVER_ERROR, "Ocorreu um erro interno ao processar a requisição.");
     }
 

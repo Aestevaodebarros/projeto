@@ -44,6 +44,7 @@ import org.springframework.http.HttpStatus;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 
 import java.util.HashMap;
 import java.util.List;
@@ -52,6 +53,7 @@ import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/v1")
+@RequiredArgsConstructor
 public class ApiController {
     private final ClimaService climaService;
     private final ClimaIngestionService climaIngestionService;
@@ -66,27 +68,6 @@ public class ApiController {
     private final ParametrosConsumoService parametrosConsumoService;
     private final SincronizacaoService sincronizacaoService;
 
-    public ApiController(ClimaService climaService, ClimaIngestionService climaIngestionService,
-                        PlantioService plantioService,
-                        ReservatorioService reservatorioService, ComunidadService comunidadService,
-                        UsuarioService usuarioService, JwtTokenService jwtTokenService,
-                        AlertaService alertaService, SolicitacaoAguaService solicitacaoAguaService,
-                        RegistroSafraService registroSafraService,
-                        ParametrosConsumoService parametrosConsumoService,
-                        SincronizacaoService sincronizacaoService) {
-        this.climaService = climaService;
-        this.climaIngestionService = climaIngestionService;
-        this.plantioService = plantioService;
-        this.reservatorioService = reservatorioService;
-        this.comunidadService = comunidadService;
-        this.usuarioService = usuarioService;
-        this.jwtTokenService = jwtTokenService;
-        this.alertaService = alertaService;
-        this.solicitacaoAguaService = solicitacaoAguaService;
-        this.registroSafraService = registroSafraService;
-        this.parametrosConsumoService = parametrosConsumoService;
-        this.sincronizacaoService = sincronizacaoService;
-    }
 
     @GetMapping("/health")
     public Map<String, Object> health() {

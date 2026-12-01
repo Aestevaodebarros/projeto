@@ -1,34 +1,35 @@
 package com.manejocaatingueiro.model;
 
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
 import java.time.Instant;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+@EqualsAndHashCode
 public class AlertaClimatico {
+    @Getter
     private Long id;
+    @Getter @Setter
     private Integer localidadeId;
+    @Getter @Setter
     private String tipo;
+    @Getter @Setter
     private String severidade;
+    @Getter @Setter
     private String mensagem;
+    @Getter @Setter
     private String fonte;
+    @Getter @Setter
     private Instant criadoEm = Instant.now();
+    @Getter @Setter
     private Instant validoAte;
+    @Getter @Setter
     private boolean ativo = true;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public Integer getLocalidadeId() { return localidadeId; }
-    public void setLocalidadeId(Integer localidadeId) { this.localidadeId = localidadeId; }
-    public String getTipo() { return tipo; }
-    public void setTipo(String tipo) { this.tipo = tipo; }
-    public String getSeveridade() { return severidade; }
-    public void setSeveridade(String severidade) { this.severidade = severidade; }
-    public String getMensagem() { return mensagem; }
-    public void setMensagem(String mensagem) { this.mensagem = mensagem; }
-    public String getFonte() { return fonte; }
-    public void setFonte(String fonte) { this.fonte = fonte; }
-    public Instant getCriadoEm() { return criadoEm; }
-    public void setCriadoEm(Instant criadoEm) { this.criadoEm = criadoEm; }
-    public Instant getValidoAte() { return validoAte; }
-    public void setValidoAte(Instant validoAte) { this.validoAte = validoAte; }
-    public boolean isAtivo() { return ativo; }
-    public void setAtivo(boolean ativo) { this.ativo = ativo; }
 }
